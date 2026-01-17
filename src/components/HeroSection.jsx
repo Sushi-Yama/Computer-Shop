@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { FaArrowRight, FaArrowLeft, FaLongArrowAltRight, FaShieldAlt, FaShippingFast, FaHeadphones, FaTag } from 'react-icons/fa';
 
@@ -60,12 +60,12 @@ const HeroSection = () => {
     }
   ];
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     if (isAnimating) return;
     setIsAnimating(true);
     setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
     setTimeout(() => setIsAnimating(false), 500);
-  };
+  }, [isAnimating]);
 
   const prevSlide = () => {
     if (isAnimating) return;
@@ -88,7 +88,7 @@ const HeroSection = () => {
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [currentSlide]);
+  }, [currentSlide, nextSlide]); // Added nextSlide to dependency array
 
   return (
     <div className="relative overflow-hidden">
